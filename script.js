@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-    // --- 1. Mobile Menu Toggle (Updated selectors for class-based nav) ---
+    // --- 1. Mobile Menu Toggle ---
     const mobileToggle = document.querySelector('.mobile-toggle');
     const navLinks = document.querySelector('.nav-links');
 
@@ -93,7 +93,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- 4. FAQ Accordion (Keyboard Accessible) ---
     const faqQuestions = document.querySelectorAll('.faq-question');
 
-    faqQuestions.forEach((question, index) => {
+    faqQuestions.forEach((question) => {
         question.addEventListener('click', () => {
             const item = question.parentElement;
             const isActive = item.classList.contains('active');
