@@ -1,16 +1,16 @@
 /* =========================================
-   JJR CONSTRUCTION — PREMIUM LONDON DESIGN SYSTEM (REVISED)
-   Palette: Charcoal | Warm White | Slate | Restrained Amber/Copper
-   Typography: Inter (Premium, Clean, Highly Legible)
+   JJR CONSTRUCTION — PREMIUM LONDON DESIGN SYSTEM
+   Palette: Charcoal | Warm White | Slate | Amber/Copper
+   Fonts: Inter (Premium, Clean)
    ========================================= */
 
 /* --- 1. CSS VARIABLES & RESET --- */
 :root {
-    /* Brand palette - refined for premium feel */
+    /* Brand palette */
     --primary: #0f172a;
     /* Deep slate/charcoal */
     --primary-light: #1e293b;
-    /* Lighter shade for cards/cards-hover */
+    /* Lighter shade for cards */
     --accent: #c8935e;
     /* Copper/Amber */
     --accent-hover: #b07d4f;
@@ -23,11 +23,11 @@
     --text-muted: #64748b;
     --text-light: #f8fafc;
     --bg-white: #ffffff;
-    --bg-warm: #faf9f7;
+    --bg-warm: #fdfdfd;
     /* Very subtle warm tone */
     --border-color: #e2e8f0;
 
-    /* Shadows - refined for depth without heaviness */
+    /* Shadows - refined for depth */
     --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
     --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
     --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.10);
@@ -60,8 +60,6 @@
 
 html {
     scroll-behavior: smooth;
-    font-size: 100%;
-    /* Base 16px */
 }
 
 body {
@@ -317,9 +315,9 @@ h6 {
 /* --- 6. HERO SECTION — PREMIUM & CONVERSION-FOCUSED --- */
 .hero {
     padding: 9rem 0 7rem;
-    /* Fallback + gradient overlay for readability */
+    /* Gradient overlay for text readability over the new image */
     background:
-        linear-gradient(135deg, rgba(15, 23, 42, 0.93) 0%, rgba(30, 41, 59, 0.85) 60%, rgba(15, 23, 42, 0.90) 100%),
+        linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(30, 41, 59, 0.85) 60%, rgba(15, 23, 42, 0.90) 100%),
         url('images/hero-renovation-london.jpg') center/cover no-repeat;
     color: #fff;
     text-align: center;
@@ -390,11 +388,6 @@ h6 {
 
 .badge-item strong {
     color: #fff;
-}
-
-.badges .badge-icon {
-    color: var(--accent);
-    font-size: 1rem;
 }
 
 .hero-buttons {
@@ -468,7 +461,7 @@ h6 {
     border-color: rgba(200, 147, 94, 0.35);
 }
 
-/* Image top area & Premium Placeholder */
+/* Blueprint-style placeholder for services */
 .service-img-placeholder {
     width: 100%;
     height: 200px;
@@ -481,7 +474,6 @@ h6 {
     position: relative;
 }
 
-/* Subtle grid overlay to simulate construction blueprint placeholder */
 .service-img-placeholder::after {
     content: '';
     position: absolute;
@@ -1183,42 +1175,35 @@ textarea {
     margin-top: 1rem;
 }
 
-/* --- 15. ANIMATIONS & SCROLL TRANSITIONS --- */
-@keyframes fadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(24px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
+/* --- 15. SCROLL ANIMATIONS (The fix for missing content) --- */
 .animate-on-scroll {
     opacity: 0;
+    /* Hidden by default so it fades in */
+    transform: translateY(24px);
+    /* Slightly down initially */
     transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+/* The class that script.js adds to reveal the content */
 .animate-on-scroll.is-visible {
-    animation: fadeUp 0.7s var(--ease-out) forwards;
+    opacity: 1;
+    transform: translateY(0);
 }
 
 /* Stagger delays for grid items */
 .delay-1 {
-    animation-delay: 0.1s;
+    transition-delay: 0.1s;
 }
 
 .delay-2 {
-    animation-delay: 0.2s;
+    transition-delay: 0.2s;
 }
 
 .delay-3 {
-    animation-delay: 0.3s;
+    transition-delay: 0.3s;
 }
 
-/* --- 16. GLOBAL ACCESSIBILITY --- */
+/* --- 16. GLOBAL ACCESSIBILITY & REDUCED MOTION --- */
 :focus-visible {
     outline: 3px solid var(--accent);
     outline-offset: 2px;
@@ -1244,6 +1229,12 @@ textarea {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+    }
+
+    /* Ensure content is visible if animations are disabled for users */
+    .animate-on-scroll {
+        opacity: 1;
+        transform: translateY(0);
     }
 
     .btn-primary:hover,
@@ -1400,4 +1391,17 @@ textarea {
         font-size: 0.825rem;
         padding: 0.4rem 0.9rem;
     }
+}
+
+/* Add this to your .footer-grid class */
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    /* Removed the first width modifier */
+    gap: var(--space-2xl);
+    justify-content: center;
+    /* <-- This centers your columns tightly */
+    margin-bottom: 4rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding-bottom: 3.5rem;
 }
